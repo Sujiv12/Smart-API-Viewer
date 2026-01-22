@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - API Integration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌤️ Weather Dashboard</h1>
+            <p>Real-time weather information</p>
+        </header>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Enter city name..." 
+                class="search-input"
+            >
+            <button id="searchBtn" class="search-btn">Search</button>
+        </div>
+
+        <div class="location-display">
+            <p id="locationText">Enter a city name or click a preset location</p>
+        </div>
+
+        <div class="preset-locations">
+            <button class="preset-btn" data-city="New York" data-lat="40.7128" data-lon="-74.0060">New York</button>
+            <button class="preset-btn" data-city="London" data-lat="51.5074" data-lon="-0.1278">London</button>
+            <button class="preset-btn" data-city="Tokyo" data-lat="35.6762" data-lon="139.6503">Tokyo</button>
+            <button class="preset-btn" data-city="Sydney" data-lat="-33.8688" data-lon="151.2093">Sydney</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <div id="error" class="error hidden">
+            <p id="errorMessage"></p>
+        </div>
+
+        <div id="weatherContainer" class="weather-container hidden">
+            <!-- Current Weather -->
+            <div class="current-weather">
+                <div class="weather-header">
+                    <h2 id="cityName"></h2>
+                    <p id="currentDate"></p>
+                </div>
+
+                <div class="weather-main">
+                    <div class="temperature-box">
+                        <span id="temperature" class="temperature">--°C</span>
+                        <div class="weather-description">
+                            <p id="weatherDescription">--</p>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Feels Like</span>
+                            <span id="feelsLike" class="detail-value">--°C</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">--%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="windSpeed" class="detail-value">-- km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Pressure</span>
+                            <span id="pressure" class="detail-value">-- mb</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Forecast -->
+            <div class="forecast-section">
+                <h3>24-Hour Forecast</h3>
+                <div id="hourlyForecast" class="hourly-forecast"></div>
+            </div>
+
+            <!-- Daily Forecast -->
+            <div class="forecast-section">
+                <h3>7-Day Forecast</h3>
+                <div id="dailyForecast" class="daily-forecast"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Data provided by Open-Meteo Weather API | Built with vanilla JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
